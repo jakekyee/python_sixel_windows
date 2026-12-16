@@ -204,6 +204,12 @@ class SixelConverter:
         height = self.height
         width = self.width
         max_run_length = 255
+        palette = self.palette
+        for n_ in range(len(palette) // 3):
+            r = palette[n_ * 3 + 0] * 100 / 256
+            g = palette[n_ * 3 + 1] * 100 / 256
+            b = palette[n_ * 3 + 2] * 100 / 256
+            output.write('#%d;2;%d;%d;%d' % (n_, r, g, b))
         n = 1
         for y in range(0, height):
             p = y * width
