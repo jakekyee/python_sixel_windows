@@ -1,4 +1,4 @@
-# python-sixel
+# python-sixel-windows
 
 Display images in the terminal using [Sixel](https://en.wikipedia.org/wiki/Sixel).
 
@@ -10,18 +10,18 @@ Check [arewesixelyet.com](https://www.arewesixelyet.com/) for supported terminal
 
 ### PyPI release
 ```
-pip install sixel
+pip install python-sixel-windows
 ```
 
 ### git main branch
 ```
-pip install git+https://github.com/lubosz/python-sixel.git
+pip install git+https://github.com/jakekyee/python-sixel-windows.git
 ```
 
 ### Local copy
 ```
-git clone https://github.com/lubosz/python-sixel.git
-cd python-sixel
+git clone https://github.com/jakekyee/python-sixel-windows.git
+cd python-sixel-windows
 pip install -e .
 ```
 
@@ -29,7 +29,7 @@ pip install -e .
 
 ```python
 import sys
-from sixel import converter
+from python_sixel_windows import converter
 
 c = converter.SixelConverter("foo.png")
 c.write(sys.stdout)
