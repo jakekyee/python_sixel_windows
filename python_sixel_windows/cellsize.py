@@ -43,7 +43,7 @@ try:
 
         rfd, wfd, xfd = select.select(rfds, wfds, xfds, 0.5)
         if rfd:
-            result = os.read(fd, 1024)
+            result = os.read(fd, 1024).decode('ascii', 'replace')
             return result[:-1].split(';')[1:]
         return None
 
