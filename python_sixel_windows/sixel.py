@@ -30,7 +30,7 @@ class SixelWriter:
                 output.write('\x1b8')  # DECRC
 
     def move_x(self, n, fabsolute, output):
-        if not self._body_only:
+        if not self._body_only and (fabsolute or n != 0):
             output.write(self.CSI)
             if fabsolute:
                 output.write('%d`' % n)
@@ -40,7 +40,7 @@ class SixelWriter:
                 output.write('%dD' % -n)
 
     def move_y(self, n, fabsolute, output):
-        if not self._body_only:
+        if not self._body_only and (fabsolute or n != 0):
             output.write(self.CSI)
             if fabsolute:
                 output.write('%dd' % n)
