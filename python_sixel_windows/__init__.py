@@ -8,7 +8,7 @@ import sys
 import optparse
 import select
 import logging
-from io import StringIO
+from io import BytesIO
 
 from .cellsize import get_size
 from .sixel import SixelWriter
@@ -19,8 +19,8 @@ def _filenize(f):
     import stat
     mode = os.fstat(f.fileno()).st_mode
     if stat.S_ISFIFO(mode) or os.isatty(f.fileno()):
-        return StringIO(f.read())
-    return f
+        return BytesIO(f.buffer.read())
+    return f.buffer
 
 
 def main():
