@@ -209,7 +209,7 @@ class SixelConverter:
             p = y * width
             cached_no = data[p]
             cached_alpha = rawdata[p][3]
-            count = 1
+            count = 0
             c = -1
             for x in range(0, width):
                 color_no = data[p + x]
@@ -235,9 +235,13 @@ class SixelConverter:
                     count = 1
                 cached_no = color_no
                 cached_alpha = alpha
-            if c != -1:
+            if count > 0:
                 if cached_no == key_color:
                     c = 0x3f
+                elif cached_alpha < self.__alpha_threshold:
+                    c = 0x3f
+                else:
+                    c = n + 0x3f
                 if count == 1:
                     output.write('#%d%c' % (cached_no, c))
                 elif count == 2:
