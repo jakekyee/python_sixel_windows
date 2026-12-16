@@ -9,6 +9,13 @@ import os
 from .converter import SixelConverter
 
 
+def _isatty(output):
+    try:
+        return os.isatty(output.fileno())
+    except (AttributeError, OSError, ValueError):
+        return False
+
+
 class SixelWriter:
 
     def __init__(self, f8bit=False, body_only=False):
@@ -21,12 +28,12 @@ class SixelWriter:
 
     def save_position(self, output):
         if not self._body_only:
-            if os.isatty(output.fileno()):
+            if _isatty(output):
                 output.write('\x1b7')  # DECSC
 
     def restore_position(self, output):
         if not self._body_only:
-            if os.isatty(output.fileno()):
+            if _isatty(output):
                 output.write('\x1b8')  # DECRC
 
     def move_x(self, n, fabsolute, output):
