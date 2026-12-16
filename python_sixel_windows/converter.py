@@ -282,6 +282,7 @@ class SixelConverter:
         return value
 
     def write(self, output, body_only=False):
+        self._slots = [0] * 257
         if not body_only:
             self.__write_header(output)
         self.__write_body_section(output)
