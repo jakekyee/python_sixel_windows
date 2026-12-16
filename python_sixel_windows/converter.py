@@ -150,7 +150,7 @@ class SixelConverter:
         for y in range(0, height):
             p = y * width
             cached_no = data[p]
-            count = 1
+            count = 0
             c = -1
             for x in range(0, width):
                 color_no = data[p + x]
@@ -175,10 +175,11 @@ class SixelConverter:
                         output.write('!%d%c' % (count, c))
                     count = 1
                     cached_no = color_no
-            if c != -1 and count > 1:
+            if count > 0:
                 if cached_no == key_color:
                     c = 0x3f
                 else:
+                    c = 0x3f + n
                     if self._slots[cached_no] == 0:
                         palette = self.palette
                         r = palette[cached_no * 3 + 0] * 100 / 256
