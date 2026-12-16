@@ -47,7 +47,7 @@ class SixelWriter:
             elif n > 0:
                 output.write('%dB' % n)
             elif n < 0:
-                output.write('%dA' % n)
+                output.write('%dA' % -n)
 
     def draw(self,
              filename,
