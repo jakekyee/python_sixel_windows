@@ -150,7 +150,7 @@ def main():
         if top is not None:
             pos = top.find("px")
             if pos > 0:
-                top = int(top[:pos]) / char_width
+                top = int(top[:pos]) / char_height
             else:
                 top = int(top)
 
