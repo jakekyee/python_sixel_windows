@@ -60,7 +60,10 @@ class SixelConverter:
         self.width, self.height = image.size
 
         if alpha_threshold > 0:
-            self.rawdata = Image.open(file).convert("RGBA").getdata()
+            rgba = Image.open(file).convert("RGBA")
+            if rgba.size != image.size:
+                rgba = rgba.resize(image.size, Image.NEAREST)
+            self.rawdata = rgba.getdata()
 
     def __write_header(self, output):
         # start Device Control String (DCS)
